@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Final newline",
+    "csv": "id,name\n01,Ada\n02,Ben\n",
+    "expected_ids": [
+      "01",
+      "02"
+    ]
+  },
+  {
+    "name": "No final newline",
+    "csv": "id,name\n01,Ada\n02,Ben",
+    "expected_ids": [
+      "01",
+      "02"
+    ]
+  },
+  {
+    "name": "Header alone",
+    "csv": "id,name\n",
+    "expected_ids": []
+  },
+  {
+    "name": "Quoted multiline field",
+    "csv": "id,name\n03,\"Ada\nSmith\"\n",
+    "expected_ids": [
+      "03"
+    ]
+  }
+]
