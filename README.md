@@ -1,12 +1,24 @@
 # Relay | Checking an agent's work
 
-A coding agent says a CSV importer preserves every row. The tests pass on a file
-with a final newline. What happens if the file ends immediately after its last value?
+Two simulated coding agents both report "complete." One of them drops a row.
 
-This is a small, standalone demonstration of a design decision from Relay,
-a local workflow for coordinating Claude Code and Codex CLI. A reviewer specifies
-the acceptance checks before the worker starts. The worker's report and the
-evidence that determines whether the change can advance stay separate.
+```text
+$ python review.py
+first | worker report (simulated): complete
+  FAIL No final newline: expected ['01', '02'], got ['01']
+  3/4 passed
+  Return to worker
+revised | worker report (simulated): complete
+  4/4 passed
+  Await human review
+```
+
+The first CSV importer loses the last row when the file doesn't end with a newline.
+The check catches it because the acceptance cases were written before the work
+started, and the agent's own report doesn't count as evidence.
+
+This is a small standalone example of one design decision from Relay, my local
+workflow for coordinating Claude Code and Codex CLI.
 
 ## Run the review
 
